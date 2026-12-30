@@ -1,0 +1,53 @@
+# PROMPT — Threat Intelligence Dashboard
+
+## Objetivo
+Construir un dashboard web de threat intelligence que agregue feeds públicos
+de vulnerabilidades, ransomware y noticias de seguridad. Sin backend propio:
+todo se resuelve con Route Handlers de Next.js que consumen APIs públicas.
+
+## Stack técnico
+- Next.js 15+ (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui (tema oscuro por defecto)
+- Recharts para gráficos
+- Vercel para desplegar (plan gratuito)
+- Sin base de datos: caché en memoria con revalidateTag / unstable_cache
+
+## Estructura de carpetas   
+
+src/
+├── app/
+│ ├── layout.tsx # Layout global, dark mode, sidebar
+│ ├── page.tsx # Home: resumen + widgets
+│ ├── cves/
+│ │ ├── page.tsx # Lista de CVEs con filtros
+│ │ └── [id]/page.tsx # Detalle de un CVE
+│ ├── kev/
+│ │ └── page.tsx # CISA Known Exploited Vulnerabilities
+│ ├── ransomware/
+│ │ └── page.tsx # Ransomware: víctimas, crews, tendencias
+│ ├── news/
+│ │ └── page.tsx # Noticias agregadas de RSS
+│ ├── ip/
+│ │ └── page.tsx # Búsqueda de reputación de IP
+│ └── api/
+│ ├── cves/route.ts # GET → NVD API 2.0, caché 30 min
+│ ├── kev/route.ts # GET → CISA KEV JSON, caché 60 min
+│ ├── ransomware/route.ts # GET → ransomware.live, caché 15 min
+│ ├── news/route.ts # GET → RSS (The Hacker News, BleepingComputer)
+│ └── ip/route.ts # GET → AbuseIPDB (API key en env)
+├── components/
+│ ├── ui/ # shadcn/ui (button, card, table, badge, tabs, etc.)
+│ ├── cve-card.tsx
+│ ├── kev-table.tsx
+│ ├── ransomware-chart.tsx
+│ ├── news-list.tsx
+│ ├── ip-search.tsx
+│ └── layout/
+│ ├── sidebar.tsx
+│ └── header.tsx
+├── lib/
+│ ├── nvd.ts # Cliente NVD + mapeo a tipo
+│ ├── kev.ts # Cliente CISA KEV
+│ ├── rss.ts # Parser RSS (rss-parser)
+│ └── types.ts # Interfaces: CVE, KEVEntry, RansomwareEvent, NewsItem
+└── env.d.ts
